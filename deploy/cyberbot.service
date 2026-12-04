@@ -1,0 +1,25 @@
+[Unit]
+Description=Cybersecurity News Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cyberbot
+Group=cyberbot
+WorkingDirectory=/opt/cyberbot
+ExecStart=/opt/cyberbot/.venv/bin/python /opt/cyberbot/main.py
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+Environment=PYTHONUNBUFFERED=1
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/cyberbot
+
+[Install]
+WantedBy=multi-user.target

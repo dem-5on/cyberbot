@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up the cyberbot SQLite database
+
+[Service]
+Type=oneshot
+User=cyberbot
+Group=cyberbot
+WorkingDirectory=/opt/cyberbot
+ExecStart=/opt/cyberbot/deploy/backup.sh
+UMask=0077

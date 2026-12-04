@@ -1,0 +1,98 @@
+# Defaults live here. Runtime changes made from Telegram are stored in SQLite
+# and take precedence over the values below.
+
+timezone: Africa/Accra
+mode: alert                 # alert | mute
+schedule: ["07:00"]
+poll_interval_minutes: 10
+
+database: cyberbot.db
+log_file: logs/cyberbot.log
+log_level: INFO
+
+sources:
+  bleepingcomputer:
+    name: BleepingComputer
+    enabled: true
+    url: https://www.bleepingcomputer.com/feed/
+  thehackernews:
+    name: The Hacker News
+    enabled: true
+    url: https://feeds.feedburner.com/TheHackersNews
+  krebs:
+    name: Krebs on Security
+    enabled: true
+    url: https://krebsonsecurity.com/feed/
+  therecord:
+    name: The Record
+    enabled: true
+    url: https://therecord.media/feed
+  securityweek:
+    name: SecurityWeek
+    enabled: true
+    url: https://www.securityweek.com/feed/
+  darkreading:
+    name: Dark Reading
+    enabled: true
+    url: https://www.darkreading.com/rss.xml
+  arstechnica:
+    name: Ars Technica
+    enabled: true
+    url: https://arstechnica.com/security/feed/
+
+  cisa_alerts:
+    name: CISA Alerts
+    enabled: true
+    primary: true
+    url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+  cisa_kev:
+    name: CISA KEV
+    enabled: true
+    primary: true
+    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  nvd:
+    name: NIST NVD
+    enabled: true
+    min_cvss: 9.0
+
+  # Vendor feeds are their own bulletins, not news coverage. Only vendors with
+  # a verified public advisory feed are listed here. Add more feeds if a vendor
+  # publishes one; the severity filter below applies to every feed.
+  # No verified public advisory feed at build time: Apple, Android, Ivanti,
+  # Citrix, VMware, Adobe.
+  vendors:
+    name: Vendor advisories
+    enabled: true
+    min_severity: high      # critical | high | medium | low | all
+    feeds:
+      cisco:
+        name: Cisco
+        url: https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml
+      fortinet:
+        name: Fortinet
+        url: https://filestore.fortinet.com/fortiguard/rss/ir.xml
+      paloalto:
+        name: Palo Alto Networks
+        url: https://security.paloaltonetworks.com/rss.xml
+      google:
+        name: Google Chrome
+        url: https://chromereleases.googleblog.com/feeds/posts/default
+
+tracked_keywords: []
+
+clustering:
+  window_hours: 48
+  title_similarity: 0.72
+  use_llm_for_borderline: false
+
+llm:
+  base_url: https://openrouter.ai/api/v1
+  models:               # ordered fallback list; verified against OpenRouter's /models on 2026-12-03
+    - nvidia/nemotron-3-ultra-550b-a55b:free
+    - baidu/ernie-5.5-flash-preview:free
+    - google/gemma-4-31b-it:free
+    - openrouter/free
+  max_article_chars: 12000
+  requests_per_minute: 10
+
+quiet_override_critical: false
